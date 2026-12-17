@@ -2,12 +2,13 @@
 {% get_current_language as language %}
 {% get_current_language_bidi as rtl %}
 <!doctype html>
-<html lang="{{ language }}" dir="{{ rtl|yesno:'rtl,ltr' }}">
+<html lang="{% block language %}{{ language }}{% endblock %}" dir="{% block direction %}{{ rtl|yesno:'rtl,ltr' }}{% endblock %}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}Chess Web{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'css/output.css' %}">
+    {% block head %}{% endblock %}
 </head>
 <body class="min-h-screen">
     {% block content %}{% endblock %}

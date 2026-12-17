@@ -1,7 +1,7 @@
 # Chess Web
 
 Django 5.2, PostgreSQL and server-rendered templates with Tailwind CSS 4.
-The initial project includes a liveness endpoint and the Django admin. The root URL is intentionally unassigned.
+The [Persian homepage](http://127.0.0.1:8000/) presents live classes, recorded courses, instructor information and the shop. Schedule, lesson and product actions show availability notices until content is published.
 
 ## Run locally
 
@@ -29,7 +29,7 @@ docker compose exec web python manage.py findstatic css/output.css
 ```
 
 Run `docker compose down` to stop the stack and retain the database volume.
-Python and template edits are mounted during development. Rebuild with `docker compose up --build` after changing dependencies, CSS or template utility classes.
+Python, template and static/landing edits are mounted during development. Rebuild with `docker compose up --build` after changing dependencies, CSS or template utility classes.
 To build CSS on the host with Node.js 24, run `npm --prefix frontend ci` and `npm --prefix frontend run build`. The generated file is ignored by Git.
 
 ## Architecture and workflow

@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% load static %}
+{% block language %}fa{% endblock %}
+{% block direction %}rtl{% endblock %}
+{% block title %}آموزش شطرنج با امیرمحمد حمیدی{% endblock %}
+{% block head %}
+<script defer src="{% static 'landing/home.js' %}"></script>
+{% endblock %}
+{% block content %}
+<a href="#main" class="sr-only focus:not-sr-only">رفتن به محتوای اصلی</a>
+<svg aria-hidden="true" style="position: absolute; width: 0; height: 0">
+  <defs>
+    <symbol id="knight" viewBox="0 0 48 52">
+      <path
+        fill="currentColor"
+        d="M5 46h38v5H5zM9 42c0-11 13-13 16-23l-9 7-8-1-4-6L17 6V1l8 5C42 8 45 26 39 42H16c1-8 13-12 14-22-4 12-17 13-17 22z"
+      />
+      <circle fill="#11161e" cx="16" cy="15" r="2" />
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M21 12H3m8-8-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2" />
+    </symbol>
+  </defs>
+</svg>
+
+<header id="top">
+  <a class="brand" href="#top">
+    <svg aria-hidden="true" viewBox="0 0 48 52"><use href="#knight" /></svg>
+    امیرمحمد حمیدی
+  </a>
+  <button class="menu" aria-controls="navigation" aria-label="فهرست" aria-expanded="false">☰</button>
+  <nav id="navigation" aria-label="منوی اصلی">
+    <a href="#courses" data-mode="live">کلاس آنلاین</a>
+    <a href="#courses" data-mode="recorded">دوره‌های ویدیویی</a>
+    <a href="#about">درباره من</a>
+    <a href="#shop">فروشگاه</a>
+  </nav>
+  <a class="btn yellow" href="#courses">
+    انتخاب دوره
+    <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow" /></svg>
+  </a>
+</header>
+<main id="main">
+  <section class="hero relative isolate">
+    <article class="pop">
+      <h1>
+        آموزش شطرنج با
+        <br />
+        <span>
+          امیرمحمد حمیدی
+          <svg aria-hidden="true" viewBox="0 0 500 24" preserveAspectRatio="none">
+            <path
+              d="M5 19Q240 -3 495 12"
+              fill="none"
+              stroke="#ffbf43"
+              stroke-width="10"
+              stroke-linecap="round"
+            />
+          </svg>
+        </span>
+      </h1>
+      <p>
+        «اینجا اگه اسبم رو ببرم جلو، چی می‌شه؟»
+        <br />
+        بیا روی صفحه امتحانش کنیم. تو حرکتت رو بزن، بعد با هم جواب‌های حریف رو بررسی می‌کنیم.
+      </p>
+      <div class="buttons">
+        <a class="btn" href="#courses">
+          دیدن دوره‌ها
+          <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow" /></svg>
+        </a>
+        <a class="text" href="#about">درباره من</a>
+      </div>
+    </article>
+    <div class="art">
+      <div class="frame">
+        <img
+          fetchpriority="high"
+          width="1672"
+          height="941"
+          src="{% static 'landing/hearo-section-photo.png' %}"
+          alt="امیرمحمد حمیدی در کنار مهره‌های شطرنج"
+        />
+      </div>
+    </div>
+  </section>
+  <section class="courses" id="courses">
+    <div class="photo">
+      <img loading="lazy" width="1254" height="1254" src="{% static 'landing/landingpage-person-photo2.png' %}" alt="امیرمحمد در حال بازی شطرنج" />
+    </div>
+    <article>
+      <div class="kicker">
+        <i class="checks"></i>
+        دوره‌های شطرنج
+      </div>
+      <h2>کلاس زنده یا ویدیو؟</h2>
+      <div class="tabbar" role="group" aria-label="نوع دوره">
+        {% for course in courses %}
+        <button data-mode="{{ course.key }}" aria-controls="{{ course.key }}" aria-pressed="{{ forloop.first|yesno:'true,false' }}">
+          {{ course.label }}
+        </button>
+        {% endfor %}
+      </div>
+      <div class="panel" aria-live="polite">
+        {% for course in courses %}
+        <div id="{{ course.key }}" class="pop" {% if not forloop.first %}hidden{% endif %}>
+          <h3>{{ course.heading }}</h3>
+          <p>{{ course.description }}</p>
+          <button class="text" data-message="{{ course.availability }}" data-title="{{ course.next_step }}">{{ course.next_step }} ←</button>
+        </div>
+        {% endfor %}
+      </div>
+    </article>
+  </section>
+  <section class="about" id="about">
+    <article>
+      <div class="kicker">
+        <i class="checks"></i>
+        درباره من
+      </div>
+      <h2>من امیرمحمدم.</h2>
+      <p>
+        یه بخش از شطرنج که خیلی دوست دارم، بعد از تموم شدن بازیه. برمی‌گردیم سر همون حرکتی که ورق رو برگردوند
+        و می‌بینیم چه انتخاب‌های دیگه‌ای داشتیم.
+      </p>
+      <p>اگه بازی‌ای داری که هنوز ذهنت رو مشغول کرده، بیارش سر کلاس.</p>
+    </article>
+    <div class="photo">
+      <img loading="lazy" width="1254" height="1254" src="{% static 'landing/landingpage-person-photo1.png' %}" alt="امیرمحمد حمیدی روی پله‌ها" />
+    </div>
+  </section>
+  <section class="shop" id="shop">
+    <article>
+      <h2>فروشگاه شطرنج</h2>
+      <p>برای تمرین خونه دنبال صفحه و مهره می‌گردی؟</p>
+      <button class="btn" data-title="فروشگاه شطرنج" data-message="فهرست محصولات و قیمت‌ها هنوز وارد نشده.">
+        دیدن محصولات
+        <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow" /></svg>
+      </button>
+    </article>
+    <svg aria-hidden="true" class="pieces" viewBox="0 0 370 227">
+      <g fill="currentColor">
+        <path d="M24 205h78v12H24zM30 198q26-26 21-62H40v-10h46v10H75q-5 36 21 62z" />
+        <circle cx="63" cy="103" r="22" />
+        <use href="#knight" x="96" y="5" width="195" height="212" />
+        <path
+          d="M275 217h83v-13h-83zM280 197h73l-13-24v-52h-47v52zM282 115h69V75h-16v17h-11V75h-15v17h-11V75h-16z"
+        />
+      </g>
+    </svg>
+  </section>
+</main>
+<footer>
+  <a href="#top" class="brand">امیرمحمد حمیدی ↑</a>
+  آموزش شطرنج
+</footer>
+
+<dialog aria-labelledby="notice-title" aria-describedby="notice-copy">
+  <h3 id="notice-title"></h3>
+  <p id="notice-copy"></p>
+  <form method="dialog"><button class="btn">برگشت</button></form>
+</dialog>
+{% endblock %}

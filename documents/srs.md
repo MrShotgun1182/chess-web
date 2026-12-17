@@ -8,7 +8,7 @@ The website introduces امیرمحمد حمیدی and helps visitors choose bet
 
 The landing page shall give visitors a clear route to each of the four areas below. A visitor shall be able to distinguish a scheduled live class from a recording before choosing a course.
 
-Use the owner-designated **Hero Section Photo** for the opening section. Reserve [personal photo 1](../landingpage-person-photo1.png) and [personal photo 2](../landingpage-person-photo2.png) for other sections of the landing page. Their exact placement remains open.
+Use the owner-designated [Hero Section Photo](../static/landing/hearo-section-photo.png) for the opening section. Reserve [personal photo 1](../static/landing/landingpage-person-photo1.png) and [personal photo 2](../static/landing/landingpage-person-photo2.png) for other sections of the landing page. Their exact placement remains open.
 
 **Acceptance** — A visitor can reach all four areas from the landing page. The opening section uses the designated hero image, and the two supporting photographs appear elsewhere on the page.
 
