@@ -1,0 +1,9 @@
+schema: spec-driven
+context: |
+  Project: Chess Web
+  Requirements reference: documents/srs.md
+  Architecture: documents/django-architecture-guide-v3.md
+  Write artifacts in English with English structural headings and SHALL/MUST keywords.
+  Keep product scope limited to confirmed requirements.
+  Use function-based Django views, typed actions, services for domain rules,
+  repositories for persistence, and Django templates with Tailwind CSS.
