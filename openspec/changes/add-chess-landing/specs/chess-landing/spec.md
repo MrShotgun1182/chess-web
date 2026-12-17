@@ -1,0 +1,38 @@
+## ADDED Requirements
+
+### Requirement: Persian landing page
+
+The site SHALL serve a Persian RTL homepage at / with a light background, a full-width unframed hero using hearo-section-photo.png, and navigation to live classes, recorded courses, instructor profile and shop.
+
+#### Scenario: Wide screen
+
+- **WHEN** a visitor opens the homepage above 700 CSS pixels
+- **THEN** the hero reaches both viewport edges with the title and course link over the right side of the image
+
+#### Scenario: Small screen
+
+- **WHEN** the viewport is 700 CSS pixels wide or less
+- **THEN** the complete hero is visible above its copy without horizontal overflow
+
+### Requirement: Course choice and navigation
+
+The page SHALL distinguish live and recorded study, use the chess photograph for courses and the staircase portrait for the instructor, and expose the shop entry.
+
+#### Scenario: Choose a course format
+
+- **WHEN** a visitor chooses either course format in the menu or selector
+- **THEN** its description and matching next step appear with a programmatically indicated selection
+
+#### Scenario: Pending information
+
+- **WHEN** a visitor requests unpublished schedules, lessons or products
+- **THEN** the page explains availability in a dismissible dialog without accepting orders or registrations
+
+### Requirement: Accessible interaction
+
+Interactive elements SHALL be keyboard operable with visible focus and respect reduced motion.
+
+#### Scenario: Keyboard and motion preferences
+
+- **WHEN** a visitor requests reduced motion and navigates with a keyboard
+- **THEN** transitions are disabled and the menu, selector and dialogs remain usable
