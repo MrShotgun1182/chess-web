@@ -8,17 +8,17 @@ Define how visitors discover the instructor, compare live and recorded chess cou
 
 ### Requirement: Persian landing page
 
-The site SHALL serve a Persian RTL homepage at / with a light background, a full-width unframed hero using hearo-section-photo.png, and navigation to live classes, recorded courses, instructor profile and shop.
+The site SHALL serve a Persian RTL homepage at / with a light background, an unframed hero aligned with the header and inset by 6% on each side using hearo-section-photo.png, and navigation to live classes, recorded courses, instructor profile and shop.
 
 #### Scenario: Wide screen
 
 - **WHEN** a visitor opens the homepage above 700 CSS pixels
-- **THEN** the hero reaches both viewport edges with the title and course link over the right side of the image
+- **THEN** the hero occupies 88% of the page width and retains its minimum height of 56.25vw with the title and course link over the right side of the image
 
 #### Scenario: Small screen
 
 - **WHEN** the viewport is 700 CSS pixels wide or less
-- **THEN** the complete hero is visible above its copy without horizontal overflow
+- **THEN** the image fills its inset area at 56.28vw high above its copy without distortion or horizontal overflow
 
 ### Requirement: Course choice and navigation
 

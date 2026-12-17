@@ -144,6 +144,7 @@ nav a:hover:after,
   color: white;
 }
 section {
+  margin-inline: 6%;
   padding: 6vw 7%;
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -232,6 +233,22 @@ h2 {
   border-radius: 28px;
   aspect-ratio: 1.18;
   overflow: hidden;
+}
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Preserve the approved portrait heights as the columns narrow. */
+@media (min-width: 1051px) {
+  .courses .photo {
+    height: 31.856vw;
+    aspect-ratio: auto;
+  }
+  .about .photo {
+    height: 33.89vw;
+    aspect-ratio: auto;
+  }
 }
 .courses img {
   object-position: center 42%;
@@ -487,7 +504,7 @@ dialog .btn {
   display: flex;
   isolation: isolate;
   min-height: 56.25vw;
-  padding: 10vw 9% 5vw 0;
+  padding: 10vw 6vw 5vw 0;
   color: white;
 }
 .art,
@@ -506,11 +523,11 @@ dialog .btn {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: 48% center;
 }
 
 .hero article {
-  width: 43vw;
+  width: 40vw;
   text-shadow: 0 2px 14px #0008;
 }
 .hero h1 {
@@ -538,7 +555,19 @@ dialog .btn {
 .hero .text:after {
   background: var(--sun);
 }
+@media (min-width: 701px) and (max-width: 1050px) {
+  .hero {
+    padding-inline-start: 4vw;
+  }
+  .hero article {
+    width: 43vw;
+  }
+}
 @media (max-width: 700px) {
+  .courses,
+  .about {
+    padding-inline: 4vw;
+  }
   .hero {
     display: flex;
     flex-direction: column-reverse;
@@ -550,11 +579,11 @@ dialog .btn {
   .art,
   .frame {
     position: relative;
-    aspect-ratio: 1672/941;
+    height: 56.28vw;
   }
   .hero article {
     width: auto;
-    padding: 26px 6% 38px;
+    padding: 26px 0 38px;
     text-shadow: none;
   }
   .hero h1 {
